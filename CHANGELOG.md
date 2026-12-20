@@ -162,6 +162,7 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- TemporalMetrics.mase and rmsse reject a seasonal_period that is not an integer >= 1 and a training series no longer than it, instead of returning nan (#272).
 - `TemporalForecaster.predict` rejects a `steps` value that is not an integer >= 1 with a clear `ValueError`.
 - `NotificationService` uses the `timestamp` passed to `send_*` for the history record, the log entry and the log file's date, so replayed alerts are logged at their own time (#251).
 - `SeasonalityDetector.get_seasonal_periods` understands pandas 2.2+ frequency aliases (`h`, `min`, `ME`, `W-SUN`, `QE-DEC`, ...) instead of falling back to daily periods, and rejects an unknown alias (#258).
